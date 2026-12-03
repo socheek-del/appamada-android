@@ -27,6 +27,8 @@ A protected tag builds a signed Android App Bundle and uploads it to the Play in
 
 ## Implementation order
 
+Start in parallel and track pending integrations using the [handoff protocol](https://github.com/socheek-del/dhamma-download-web/blob/main/COORDINATION.md).
+
 1. Start with the [shared runbook](https://github.com/socheek-del/dhamma-download-web/blob/main/IMPLEMENTATION.md). Create the Gradle wrapper, Compose shell, English and Burmese resources, first Room migration and unsigned Linux CI. Pin JDK and Gradle versions. Add hosted emulator jobs after the first debug build passes.
 2. Decode pinned contract fixtures and implement navigation backed by window size and folding features. Keep the selected item and state in a lifecycle-aware owner shared across adaptive layouts. Test window changes while scrolled and while focused on a control.
 3. Run the PDF reader spike on the highest and lowest candidate OS versions with searchable and scanned Myanmar PDFs. Record SDK extension availability and accessibility checks. Select a supported reader path before freezing the minimum OS. Build paging, bookmarks and local file opening against fixtures in parallel.
