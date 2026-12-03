@@ -27,6 +27,8 @@ A protected tag builds a signed Android App Bundle and uploads it to the Play in
 
 ## Implementation order
 
+Use the Mobbin MCP for screen and flow design decisions and cite the references in the design issue or PR. [Shared design research workflow](https://github.com/socheek-del/appamada-web/blob/main/IMPLEMENTATION.md#design-research--web-ios-and-android)
+
 Start in parallel and track pending integrations using the [handoff protocol](https://github.com/socheek-del/appamada-web/blob/main/COORDINATION.md).
 
 1. Start with the [shared runbook](https://github.com/socheek-del/appamada-web/blob/main/IMPLEMENTATION.md). Create the Gradle wrapper, Compose shell, English and Burmese resources, first Room migration and unsigned Linux CI. Pin JDK and Gradle versions. Add hosted emulator jobs after the first debug build passes.
