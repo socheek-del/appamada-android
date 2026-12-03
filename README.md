@@ -1,4 +1,4 @@
-# Android · dhamma-download-android
+# Appamāda for Android · dhamma-download-android
 
 Build a native Kotlin and Jetpack Compose app with Material 3 Adaptive layouts. Use screen-level state holders for Catalog, Library, Reader and Playback and a persistent download coordinator. Room stores catalog entries needed offline, bookmarks, progress and transfer metadata. Use the same stable IDs as the [catalog contract](https://github.com/socheek-del/dhamma-download-web/blob/main/BLUEPRINT.md).
 
@@ -24,3 +24,12 @@ Use Media3 ExoPlayer and a MediaSessionService for one audio/video session acros
 GitHub Actions on standard Linux runners runs Gradle lint, unit and catalog contract tests, then builds a debug package. Use hosted emulator jobs for compact and expanded UI journeys and fold-state transitions. Verify that unfolding does not create a second player or restart a transfer. Include process death mid-download, low storage, TalkBack focus and airplane-mode launches in beta acceptance.
 
 A protected tag builds a signed Android App Bundle and uploads it to the Play internal track. Keep upload credentials and Play publishing access in a release-only environment. Confirm owner access to the existing package name, Play App Signing and upload key before choosing an update path. Complete initial Play Console setup before automated uploads. Promote the tested bundle to production with staged rollout. [Android publishing](https://developer.android.com/studio/publish) · [Google Play publishing API](https://developers.google.com/android-publisher)
+
+## Implementation order
+
+1. Start with the [shared runbook](https://github.com/socheek-del/dhamma-download-web/blob/main/IMPLEMENTATION.md). Create the Gradle wrapper, Compose shell, English and Burmese resources, first Room migration and unsigned Linux CI. Pin JDK and Gradle versions. Add hosted emulator jobs after the first debug build passes.
+2. Decode pinned contract fixtures and implement navigation backed by window size and folding features. Keep the selected item and state in a lifecycle-aware owner shared across adaptive layouts. Test window changes while scrolled and while focused on a control.
+3. Run the PDF reader spike on the highest and lowest candidate OS versions with searchable and scanned Myanmar PDFs. Record SDK extension availability and accessibility checks. Select a supported reader path before freezing the minimum OS. Build paging, bookmarks and local file opening against fixtures in parallel.
+4. Integrate Media3 player, session and download components. Keep the player in the playback service, attach or detach view surfaces during window changes and verify the player instance survives. Implement foreground/background behavior using the requirements for the chosen target SDK.
+5. Implement PDF transfers and offline library reconciliation. Test retry, failed validator, cancelled request, file deletion, upgrade migration and process restart with a hosted emulator.
+6. Add protected signed bundle delivery to Play internal testing. Run hinge posture, TalkBack, lock-screen and offline journeys on distributed builds. Verify any prior-package upgrade before production promotion.
