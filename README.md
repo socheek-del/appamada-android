@@ -1,0 +1,26 @@
+# Android · dhamma-download-android
+
+Build a native Kotlin and Jetpack Compose app with Material 3 Adaptive layouts. Use screen-level state holders for Catalog, Library, Reader and Playback and a persistent download coordinator. Room stores catalog entries needed offline, bookmarks, progress and transfer metadata. Use the same stable IDs as the [catalog contract](https://github.com/socheek-del/dhamma-download-web/blob/main/BLUEPRINT.md).
+
+## Window and posture behavior
+
+| Available space or posture | Layout |
+| --- | --- |
+| Compact phone or folded cover screen | Bottom navigation and one pane. Reader and full player take the available width. |
+| Expanded tablet or unfolded screen | Navigation rail with list and detail panes. Offer full-width reading and viewing. Preserve the selected item when collapsing to one pane. |
+| Separating vertical hinge | Keep the list and detail on opposite sides where both fit. Keep text, page content and controls within an unobstructed pane. |
+| Tabletop | Place video above the fold and transport controls below. When either region is too small, fall back to a usable single pane. |
+
+Choose layout from the current window and folding features. Preserve page, zoom anchor, playback session, search results and focus through rotation, fold/unfold and multi-window resizing. Test both square and wide inner-display profiles, including large font settings. [Android foldable design guidance](https://developer.android.com/develop/adaptive-apps/guides/foldables/learn-about-foldables)
+
+## Reader and players
+
+Use AndroidX PDF viewer where the selected version supports the device's OS and SDK extension. Decide the support floor after a reader trial with large Myanmar books. For older supported devices, budget an embedded renderer with paging, zoom and accessible text extraction for text PDFs. A raster-only fallback would fail the text-reading acceptance test. Test the reader at the lowest supported version before committing to it. Open files through app-private descriptors and restore pages from Room. [AndroidX PDF releases and compatibility](https://developer.android.com/jetpack/androidx/releases/pdf)
+
+Use Media3 ExoPlayer and a MediaSessionService for one audio/video session across screens. Support lock-screen controls, audio focus, headset disconnects, captions where provided, speed selection and position recovery. Media3 downloads manage playable media and serve cached bytes offline. Persist the mapping between an asset revision and the Media3 download ID. Transfer PDFs into app-private files with a resumable coordinator, using the applicable Android user-initiated transfer or background-work API for the supported OS. Reconcile library records with files and Media3 completion status before marking content available. [Media3 offline downloads](https://developer.android.com/media/media3/exoplayer/downloading-media) · [Background playback](https://developer.android.com/media/media3/session/background-playback)
+
+## Verification and delivery
+
+GitHub Actions on standard Linux runners runs Gradle lint, unit and catalog contract tests, then builds a debug package. Use hosted emulator jobs for compact and expanded UI journeys and fold-state transitions. Verify that unfolding does not create a second player or restart a transfer. Include process death mid-download, low storage, TalkBack focus and airplane-mode launches in beta acceptance.
+
+A protected tag builds a signed Android App Bundle and uploads it to the Play internal track. Keep upload credentials and Play publishing access in a release-only environment. Confirm owner access to the existing package name, Play App Signing and upload key before choosing an update path. Complete initial Play Console setup before automated uploads. Promote the tested bundle to production with staged rollout. [Android publishing](https://developer.android.com/studio/publish) · [Google Play publishing API](https://developers.google.com/android-publisher)
