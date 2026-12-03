@@ -1,6 +1,6 @@
-# Appamāda for Android · dhamma-download-android
+# Appamāda for Android · appamada-android
 
-Build a native Kotlin and Jetpack Compose app with Material 3 Adaptive layouts. Use screen-level state holders for Catalog, Library, Reader and Playback and a persistent download coordinator. Room stores catalog entries needed offline, bookmarks, progress and transfer metadata. Use the same stable IDs as the [catalog contract](https://github.com/socheek-del/dhamma-download-web/blob/main/BLUEPRINT.md).
+Build a native Kotlin and Jetpack Compose app with Material 3 Adaptive layouts. Use screen-level state holders for Catalog, Library, Reader and Playback and a persistent download coordinator. Room stores catalog entries needed offline, bookmarks, progress and transfer metadata. Use the same stable IDs as the [catalog contract](https://github.com/socheek-del/appamada-web/blob/main/BLUEPRINT.md).
 
 ## Window and posture behavior
 
@@ -27,9 +27,9 @@ A protected tag builds a signed Android App Bundle and uploads it to the Play in
 
 ## Implementation order
 
-Start in parallel and track pending integrations using the [handoff protocol](https://github.com/socheek-del/dhamma-download-web/blob/main/COORDINATION.md).
+Start in parallel and track pending integrations using the [handoff protocol](https://github.com/socheek-del/appamada-web/blob/main/COORDINATION.md).
 
-1. Start with the [shared runbook](https://github.com/socheek-del/dhamma-download-web/blob/main/IMPLEMENTATION.md). Create the Gradle wrapper, Compose shell, English and Burmese resources, first Room migration and unsigned Linux CI. Pin JDK and Gradle versions. Add hosted emulator jobs after the first debug build passes.
+1. Start with the [shared runbook](https://github.com/socheek-del/appamada-web/blob/main/IMPLEMENTATION.md). Create the Gradle wrapper, Compose shell, English and Burmese resources, first Room migration and unsigned Linux CI. Pin JDK and Gradle versions. Add hosted emulator jobs after the first debug build passes.
 2. Decode pinned contract fixtures and implement navigation backed by window size and folding features. Keep the selected item and state in a lifecycle-aware owner shared across adaptive layouts. Test window changes while scrolled and while focused on a control.
 3. Run the PDF reader spike on the highest and lowest candidate OS versions with searchable and scanned Myanmar PDFs. Record SDK extension availability and accessibility checks. Select a supported reader path before freezing the minimum OS. Build paging, bookmarks and local file opening against fixtures in parallel.
 4. Integrate Media3 player, session and download components. Keep the player in the playback service, attach or detach view surfaces during window changes and verify the player instance survives. Implement foreground/background behavior using the requirements for the chosen target SDK.
