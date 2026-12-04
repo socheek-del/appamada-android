@@ -59,3 +59,26 @@ jobs:
             app/build/outputs/mapping/release/mapping.txt
           retention-days: 14
           if-no-files-found: error
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Distribute verified APK to Firebase testers
+        env:
+          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_TESTERS: ${{ secrets.FIREBASE_APP_DISTRIBUTION_TESTERS }}
+        run: |
+          set -eu
+          : "${FIREBASE_APP_ID:?Configure the registered Firebase Android app ID}"
+          : "${FIREBASE_TESTERS:?Configure the tester list}"
+          : "${FIREBASE_SERVICE_ACCOUNT_JSON:?Configure App Distribution credentials}"
+          umask 077
+          export GOOGLE_APPLICATION_CREDENTIALS="$(mktemp "$RUNNER_TEMP/firebase-XXXXXX")"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset FIREBASE_SERVICE_ACCOUNT_JSON
+          npx --yes --package firebase-tools@15.38.1 firebase appdistribution:distribute \
+            app/build/outputs/apk/release/app-release.apk --app "$FIREBASE_APP_ID" \
+            --testers "$FIREBASE_TESTERS" --release-notes "Appamāda $GITHUB_REF_NAME"
