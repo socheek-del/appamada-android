@@ -11,3 +11,5 @@ View stages a complete PDF in cacheDir, validates it and atomically publishes it
 When the Android build returns, add a release tag workflow that builds and verifies a signed APK, then uploads it to Firebase App Distribution using the configured invitation list. Register org.appamada.android in Firebase and enable App Distribution. Configure FIREBASE_APP_ID as a GitHub Actions variable and FIREBASE_SERVICE_ACCOUNT_JSON as a secret for a service account with the Firebase App Distribution Admin role. FIREBASE_APP_DISTRIBUTION_TESTERS contains the comma-separated recipients. Configure the upload signing secrets in the release environment. Verify a tester receives access and installs the tagged build. [Firebase CLI distribution guide](https://firebase.google.com/docs/app-distribution/android/distribute-cli)
 
 Run ./init.sh to verify the blueprint baseline. Restore Android compilation, lint and unit tests in CI with the first app target.
+
+Open Settings from Books or the reader to choose System, Light or Dark appearance and System, English or မြန်မာ interface language. Apply preferences immediately and persist them locally for offline use.
