@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft translations: pending review by a Burmese reader before release. -->
+<resources>
+    <string name="app_name">Appamāda</string>
+
+    <string name="nav_browse">ကြည့်ရှုရန်</string>
+    <string name="nav_search">ရှာဖွေရန်</string>
+    <string name="nav_library">စာကြည့်တိုက်</string>
+
+    <string name="catalog_empty_title">စာရင်း မရှိသေးပါ</string>
+    <string name="catalog_empty_body">ထုတ်ဝေထားသော ဆရာများ၊ စီးရီးများနှင့် စာအုပ်များကို ဤနေရာတွင် ပြပါမည်။</string>
+    <string name="search_empty_hint">ခေါင်းစဉ်၊ ဆရာ သို့မဟုတ် အခြားအမည်ဖြင့် ရှာပါ</string>
+    <string name="library_empty_title">သိမ်းထားသည့် အရာ မရှိသေးပါ</string>
+    <string name="library_empty_body">ဒေါင်းလုဒ်များ၊ စာမျက်နှာမှတ်များနှင့် ဆက်ဖတ်ရန် ပစ္စည်းများကို ဤနေရာတွင် ပြပါမည်။</string>
+</resources>

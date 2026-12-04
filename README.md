@@ -2,6 +2,16 @@
 
 Build a native Kotlin and Jetpack Compose app with Material 3 Adaptive layouts. Use screen-level state holders for Catalog, Library, Reader and Playback and a persistent download coordinator. Room stores catalog entries needed offline, bookmarks, progress and transfer metadata. Use the same stable IDs as the [catalog contract](https://github.com/socheek-del/appamada-web/blob/main/BLUEPRINT.md).
 
+## Status
+
+Implementation step 1 builds locally: lint, unit tests, debug APK and release bundle pass with Gradle 9.9.3 on JDK 21. The app compiles against SDK 37.2 with targetSdk 36. GitHub Actions has not run yet.
+
+- Written: Kotlin DSL build with a version catalog (AGP 9.5.3, Kotlin 2.3.21, KSP 2.3.15, Room 2.8.5, Compose BOM 2026.12.00), English and Burmese resources, adaptive navigation shell, Room v1 schema with DAOs and Robolectric tests, unsigned CI (lint, unit tests, debug APK, unsigned bundle), and a tag-gated signed release workflow.
+- Provisional: application ID and namespace `org.appamada.android`, minSdk 26 until the PDF reader spike, and Burmese strings as drafts pending reviewer sign-off.
+- Gradle wrapper: `gradlew`, `gradlew.bat` and `gradle/wrapper/` are pinned to Gradle 9.9.3 with its distribution SHA-256.
+- Pending: a first hosted CI run, and Mobbin research before design sign-off. Build and test require JDK 21, since Robolectric's SDK 36 sandbox needs it.
+- Release secrets in the `release` environment: `APPAMADA_UPLOAD_KEYSTORE_BASE64`, `APPAMADA_UPLOAD_STORE_PASSWORD`, `APPAMADA_UPLOAD_KEY_ALIAS`, `APPAMADA_UPLOAD_KEY_PASSWORD`.
+
 ## Window and posture behavior
 
 | Available space or posture | Layout |
