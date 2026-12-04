@@ -13,3 +13,5 @@ When the Android build returns, add a release tag workflow that builds and verif
 Run ./init.sh to verify the blueprint baseline. Restore Android compilation, lint and unit tests in CI with the first app target.
 
 Open Settings from Books or the reader to choose System, Light or Dark appearance and System, English or မြန်မာ interface language. Apply preferences immediately and persist them locally for offline use.
+
+Use the [shared visual and typography guide](https://github.com/socheek-del/appamada-web/blob/main/DESIGN-RESEARCH.md) for native controls, monochrome themes and scalable English and Burmese text.
